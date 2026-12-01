@@ -60,8 +60,94 @@
     * {
       box-sizing: border-box;
     }
+
+    /* Mobile responsive fixes for hero section and buttons */
+    @media (max-width: 768px) {
+
+      /* Fix hero text touching top on mobile */
+      h1,
+      .hero-title,
+      [class*="hero"] h1,
+      [class*="hero"] .title {
+        margin-top: 60px !important;
+        padding-top: 20px !important;
+      }
+
+      /* Fix button overlapping on mobile - exclude chatbot buttons */
+      .hero-buttons,
+      .cta-buttons,
+      [class*="hero"] [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button),
+      .cta-section [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button) {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+        align-items: center !important;
+      }
+
+      .hero-buttons button,
+      .cta-buttons button,
+      .hero-buttons a,
+      .cta-buttons a,
+      [class*="hero"] [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button) button,
+      [class*="hero"] [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button) a,
+      .cta-section [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button) button,
+      .cta-section [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button) a {
+        width: 100% !important;
+        max-width: 280px !important;
+        margin: 0 !important;
+        padding: 12px 24px !important;
+        text-align: center !important;
+      }
+
+      /* Ensure proper spacing for hero content */
+      .hero-content,
+      [class*="hero-content"] {
+        padding: 60px 20px 40px 20px !important;
+      }
+
+      /* Fix any absolute positioned elements */
+      .hero-section,
+      [class*="hero"] {
+        position: relative !important;
+        min-height: 100vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        padding: 60px 20px 40px 20px !important;
+      }
+    }
+
+    /* Additional mobile fixes for very small screens */
+    @media (max-width: 480px) {
+
+      h1,
+      .hero-title {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+        margin-top: 50px !important;
+      }
+
+      .hero-buttons button,
+      .cta-buttons button,
+      .hero-buttons a,
+      .cta-buttons a,
+      [class*="hero"] [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button) button,
+      [class*="hero"] [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button) a,
+      .cta-section [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button) button,
+      .cta-section [class*="button"]:not(.tmc-chat-button):not(.whatsapp-button) a {
+        padding: 14px 20px !important;
+        font-size: 16px !important;
+      }
+    }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/web-app-manifest-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/web-app-manifest-512x512.png">
+  <link rel="manifest" href="/site.webmanifest">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Basic SEO -->
   <meta name="description"
@@ -394,7 +480,7 @@
           all.forEach(el => {
             const t = (el.textContent || '').trim();
             if (!t) return;
-            if (/Designs\s+that\s+speaks\.?\s+Brands?\s+that\s+shine/i.test(t)) {
+            if (/Designs?\s+that\s+speaks\.?\s+Brands?\s+that\s+shine/i.test(t)) {
               el.textContent = 'Distinctive branding for Kenyan businesses';
             } else if (/Where creativity meets innovation/i.test(t)) {
               el.textContent = 'Nairobi-based studio crafting logo design, brand identity and print that grows trust and sales.';
